@@ -18,13 +18,15 @@ There are often occasions when we want to acquire information about a place minu
 Living in a modern, fast-paced era means that many people are often looking for ways to maximize time efficiency and reduce wasted effort. With this in mind, Öga targets customers who are constantly moving around and changing positions throughout the day, unlike normal office workers. Additionally, Öga is also a useful software for anyone who wants to obtain information about a place prior to visiting. Similar customers who like to provide and receive help from others with the glance of an eye and touch of a finger would benefit greatly from this service.<br/><br/>
 For our initial implementation and testing phase, this software will mainly target SNU students looking for efficient ways to survey the status of a place on campus before visiting; and gradually increase the customer range to cover a larger population for future iterations.
 
-## Competitive Landscape<br>
+### Competitive Landscape<br>
 
-**Competitors**<br>
-Öga's questions and answers are focused around a certain location, and take almost zero effort to ask and reply. Quora and Stackoverflow, on the other hand, mainly focus on technical questions that requires effort to both ask and answer. Thus, speed would be a comparative advantage that Öga has over Quora or Stackoverflow. <br/><br/>
-Compared to Stackoverflow and Quora, Naver Jiski-iN, takes care of a wider range of questions, and it takes less user effort to answer. However, allowing less user effort leads to poor quality answers in which users have to offer points known as 'Nae-Gong' in order to receive better answers. Öga prevents this issue by providing a predefined set of questions and answers, so that less effort does not lead to poor quality answers. Moreover, Öga asks about a certain location, so it takes less time to receive answers, while Jisik-iN usually requires more that 3,000 views before an answer is received.
+**Competitors: Question and Answer Services**<br>
+Öga's competitor would be Question and Answer Services like Quora, Stackoverflow, and Naver Jiski-iN.
+Öga's questions and answers are focused around a certain location, and take almost zero effort to ask and reply. Quora and Stackoverflow, on the other hand, mainly focus on technical questions that require effort to both ask and answer. Thus, speed would be a comparative advantage that Öga has over Quora or Stackoverflow. <br/><br/>
+Compared to Stackoverflow and Quora, Naver Jisik-iN, takes care of a wider range of questions, and it takes less user effort to answer. However, allowing less user effort leads to poor quality answers in which users have to offer points known as 'Nae-Gong' in order to receive better answers. Öga prevents this issue by providing a predefined set of questions and answers, so that less effort does not lead to poor quality answers. Moreover, unlike Jisik-iN, where questions are viewed by everyone, Öga forwards the question to targetted users at a certain location, so that reponses are faster and more accurate.
 
-**Social Network Services like KaKaoTalk and Twitter.**<br>
+**Competitor: Social Network Services**<br>
+Öga's other competitor would be Social Network Services like Twitter and KaKaoTalk that provide user communication.
 Users on Twitter often "tweet" about a certain location via hashtags. A user might post a tweet asking about seats in the library, or post that the line in front of the cafeteria is absurdly long. These tweets, can be a competitor to Öga. However, these tweets are shown to users following a certain hashtag, and there is no guarantee that the user is at that location. By choosing to ask people at the selected location, Öga has an advantage over Twitter.<br/><br/>
 Messenger services like KakaoTalk can also be a competitor, as users can directly ask their friends about a location. However, users would have to know in advance whether their friends are at the location, or first inquire about their friends' locations. Using Öga, users can skip these cumbersome phases and obtain the information they need in a more efficient manner.
 
@@ -79,12 +81,23 @@ Messenger services like KakaoTalk can also be a competitor, as users can directl
 - **Acceptance Test:**
   Given the question sender has chosen an pictogram for the answer and clicked the `RATE` button, the question sender should see a page displaying `Thank you. Your response has been successfully recorded.`
 
-** For Future Iterations**
+**For Future Iterations**
 
-There are two ways of getting questions. One is when the user logs in, then page displays map with map marker near the user. The other way is getting alarm from the user's nearby locations. The user can choose whether he/she will choose map marker voluntarily or getting alarms.
+Users will be able to receive or view submitted questions in two ways. One is when the user logs in, the page displays a map with map markers of the user's surrounding location. Each map marker indicates a question submitted by a user. The other way is by receiving notifications forwarded to users located nearby the target destination. The user can choose whether he/she wants to voluntarily answer queries by clicking on map markers or answer upon receiving notifications from a question sender.
+
+If a user is not able to get a reponse from another user at a location, the user will get a machine generated answer, based on past answer records.
 
 ### User Interface Requirements<br>
 
-Describes any customer user interface requirements including graphical user interface requirements. Here you should have sketches or mockups for the main parts of the interface. To save time you may want to use scanned drawings of interface mockups here, instead of Photoshop drawings.
+![ui image](https://github.com/swsnu/swpp2019-team15/blob/master/ui_mockup_1_0_0.png)
+User Interface requirements for the current sprint will focus on asking, receiving, answering, and rating questions. The pages that provide these functions should be accessible from the main page.
 
-Just like for the User Stories section, you need to list here only the parts of the user interface that are applicable to the previous sprints and the current one. (**Must include in the first version, and must be expanded for future sprints**)
+**User Interface Components**<br>
+
+- **Login Page:** Users can login by entering user ID, password, and clicking the login button. Users will be led to the `Main Page`.
+- **Main Page:** Users can view the questions they have asked, ask new question, and view a question from another users. Clicking an already asked and answered question will lead to `Detail Page`. Clicking a new question button will lead to `Asking Page`. Clicking a question from another user will lead to `Answering Page`. A floating ribbon menu will be provided, that lead to `Profile Page` and offer other functions like setting and logout.
+- **Detail Page:** Users can view their questions with a image of the map, and can rate the answers if it has been answered by other users.
+- **Asking Page:** Users will choose a pictogram depicting the questions they would like to ask, and click the GPS button. The GPS button will lead to the `Map Page`, from which the users will choose a location they are interested in. When the two inputs are provided, an autogenerated text of the question will be shown. Clicking submit will forward the question to other users, and the user is redirected to the `Main Page`.
+- **Answering Page:** Users will be provided with pictograms, a slider, or a stepper button based on the type of answers the question expects. Clicking the location will take the user to `Map Page`, where they can check the exact location. Choosing appropriate answer and clicking the submit button will redirect the user to the `Main Page`.
+- **Map Page:** The `Map Page` provides a slightly different view based on modes. In asking mode, users can search the place they are interested in via the search bar. In answering mode, the user can view the detailed location the question is interested in.
+- **Profile Page:** The `Profile Page` provides users with their profile information. Users can check the number of questions answered, asked, and see their personal achievements. These will act as a form of non-monetary incentive.
